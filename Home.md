@@ -1,44 +1,23 @@
-📘 Welcome to the rpg130130 wiki!
+📘 Welcome to the rpg130130 Wiki
 
 
 📌 1. Obiettivo del progetto
 
-L’obiettivo del progetto è la realizzazione di un’applicazione Java che implementi un Gioco di Ruolo (RPG) con:
+L’obiettivo del progetto è la realizzazione di un’applicazione Java che implementi un semplice Gioco di Ruolo (RPG), dotato di interfaccia grafica, logica di gioco separata e meccanismi di gestione dello stato e della persistenza dei dati.
 
-- interfaccia grafica
-- logica di gioco separata
-- gestione dello stato
-- persistenza dei dati
-
-Particolare attenzione è stata data a:
-
-- modularità
-- separazione delle responsabilità
-- estendibilità futura
-
----
+Durante lo sviluppo è stata posta particolare attenzione alla modularità del sistema, alla separazione delle responsabilità tra le componenti e alla possibilità di estendere facilmente il progetto in futuro.
 
 🎮 2. Descrizione del sistema
 
-L’applicazione permette all’utente di controllare un Player e affrontare un Enemy in un sistema di combattimento a turni semplificato.
+L’applicazione consente all’utente di controllare un Player e affrontare un Enemy in un sistema di combattimento a turni semplificato.
 
-Ogni turno:
+Ad ogni turno, il Player attacca il nemico; se quest’ultimo è ancora in vita, contrattacca. Il combattimento continua fino alla sconfitta di uno dei due.
 
-- il Player attacca
-- se il nemico è vivo → contrattacca
+L’interazione avviene tramite un’interfaccia grafica realizzata con JavaFX, che include immagini dei personaggi, un log testuale degli eventi, barre dei punti vita (HP) e bottoni per il controllo delle azioni (combattimento, salvataggio, caricamento e reset della partita).
 
-L’interazione avviene tramite UI JavaFX con:
+🧱 3. Architettura del sistema
 
-- immagini
-- log testuale
-- barre HP
-- bottoni di controllo
-
----
-
-🧱 3. Architettura (Design del sistema)
-
-Il progetto segue un’architettura layered e modulare, suddivisa in package:
+Il progetto è organizzato secondo un’architettura modulare suddivisa in package, ognuno con responsabilità ben definite:
 
 - combat → logica di gioco
 - item → sistema inventario
@@ -46,233 +25,124 @@ Il progetto segue un’architettura layered e modulare, suddivisa in package:
 - persistence → gestione dati
 - ui → interfaccia utente
 
-👉 Questa separazione è fondamentale per:
-
-- mantenere il codice pulito
-- facilitare modifiche future
-- rispettare i principi SOLID
+Questa suddivisione consente di mantenere il codice pulito, migliorare la manutenibilità e facilitare l’introduzione di nuove funzionalità senza impattare le componenti esistenti.
 
 ---
 
 🖥 4. Interfaccia grafica (UI)
 
-Classe: GameUI
+La classe principale dell’interfaccia è GameUI, responsabile dell’inizializzazione della scena JavaFX, della gestione degli eventi utente e dell’aggiornamento dello stato visivo.
 
-Responsabilità:
+L’interfaccia include diversi componenti grafici, tra cui immagini dei personaggi (ImageView), etichette per i nomi e i punti vita (Label), barre di avanzamento (ProgressBar), un’area testuale per il log (TextArea) e bottoni per le azioni principali.
 
-- inizializzare l’interfaccia JavaFX
-- gestire eventi utente
-- aggiornare lo stato visivo
-
-Componenti principali:
-
-- ImageView → player e nemico
-- Label → nomi e HP
-- ProgressBar → barre vita
-- TextArea → battle log
-- Button → azioni (Combatti, Salva, Carica, New Game)
-
-👉 La UI NON contiene logica complessa di dominio (solo orchestrazione)
+La UI ha il ruolo di orchestrare le operazioni, evitando di contenere logica di dominio complessa, che è invece delegata alle altre componenti del sistema.
 
 ---
 
 🧠 5. Modello di dominio
 
-Classe: Player
+Le entità principali del sistema sono Player ed Enemy.
 
-Responsabilità:
+La classe Player gestisce lo stato del giocatore, inclusi i punti vita, l’attacco e l’inventario. L’attacco è calcolato dinamicamente tenendo conto dei bonus forniti dagli oggetti presenti nell’inventario.
 
-- mantenere stato del giocatore
-- gestire HP
-- gestire attacco
-- gestire inventario
+La classe Enemy rappresenta il nemico e gestisce le informazioni relative ai punti vita e alla capacità di attacco.
 
-Metodo chiave:
-
-public int getAttack() {
-    return attack + inventory.getTotalBonus();
-}
-
-👉 L’attacco è dinamico → dipende dagli oggetti
-
-Classe: Enemy
-
-Responsabilità:
-
-- rappresentare il nemico
-- gestire HP e attacco
+Questa separazione consente di mantenere chiara la logica del dominio e facilita eventuali estensioni.
 
 ---
 
 ⚔️ 6. Sistema di combattimento
 
-Classe: CombatSystem
+La logica di combattimento è incapsulata nella classe CombatSystem, progettata per essere indipendente dall’interfaccia grafica.
 
-Responsabilità:
-
-gestire la logica di combattimento
-
-Caratteristiche:
-
-- completamente separato dalla UI
-- riutilizzabile
-- testabile indipendentemente
-
-👉 Anche se nella UI è stata semplificata la logica, questa classe rappresenta una separazione concettuale corretta
+Questa scelta permette di rendere il sistema riutilizzabile e facilmente testabile. Anche se nella UI è presente una versione semplificata della logica, la presenza di questa classe rappresenta una corretta separazione concettuale tra interfaccia e logica di gioco.
 
 ---
 
 🎒 7. Sistema di inventario
 
-Classe: Item
+Il sistema di inventario è composto dalle classi Item e Inventory.
 
-rappresenta un oggetto
-fornisce bonus attacco
+Un Item rappresenta un oggetto che fornisce un bonus all’attacco, mentre Inventory gestisce la collezione degli oggetti e il calcolo del bonus totale.
 
-Classe: Inventory
-
-Responsabilità:
-
-- contenere gli oggetti
-- calcolare bonus totale
-
-public int getTotalBonus() {
-    int total = 0;
-    for (Item item : items) {
-        total += item.getBonusAttack();
-    }
-    return total;
-}
-
-👉 Sistema già pronto per estensioni (armi, oggetti rari, ecc.)
+Questa struttura consente di estendere facilmente il sistema aggiungendo nuovi tipi di oggetti o meccaniche più avanzate.
 
 ---
 
 💾 8. Persistenza dei dati
-Interfaccia: GameRepository
 
-Definisce:
+La persistenza è gestita tramite l’interfaccia GameRepository, che definisce le operazioni di salvataggio e caricamento del Player.
 
-- save(Player)
-- load()
+L’implementazione concreta FileGameRepository utilizza la libreria Gson per serializzare e deserializzare i dati in formato JSON.
 
-Classe: FileGameRepository
-
-Responsabilità:
-
-- serializzazione JSON
-- gestione file
-
-Tecnologia:
-
-Gson
-
-👉 Vantaggi:
-
-- formato leggibile
-- facilmente estendibile
-- indipendente dalla UI
+Questo approccio permette di mantenere separata la logica di persistenza dal resto dell’applicazione e rende il sistema facilmente estendibile (ad esempio con database o altri formati).
 
 ---
 
 🔄 9. Flusso di esecuzione
 
-- Avvio applicazione
-- Creazione Player e Enemy
-- UI inizializzata
-- Azioni possibili:
-1. Combatti
-2. Salva
-3. Carica
-4. New Game
-5. Aggiornamento stato:
-6. HP
-7. log
-8. progress bar
-9. Fine partita
+All’avvio dell’applicazione vengono creati il Player e l’Enemy e viene inizializzata l’interfaccia grafica.
+
+L’utente può quindi interagire tramite diverse azioni: combattere, salvare la partita, caricare uno stato precedente o iniziare una nuova partita.
+
+Ad ogni interazione, l’interfaccia aggiorna lo stato visuale, mostrando le variazioni dei punti vita, il log degli eventi e le barre di progresso.
 
 ---
 
-🧠 10. Principi SOLID (analisi tecnica)
+🧠 10. Principi SOLID
 
-✔ Single Responsibility
+Il progetto segue i principali principi SOLID.
 
-Ogni classe ha una responsabilità ben definita
+Il principio di Single Responsibility è rispettato, in quanto ogni classe ha una responsabilità ben definita.
+Il principio Open/Closed è garantito dalla possibilità di estendere il sistema (nuovi nemici, oggetti o repository) senza modificare il codice esistente.
+Il principio di Interface Segregation è rispettato grazie all’interfaccia GameRepository, semplice e focalizzata.
 
-✔ Open/Closed
-
-Il sistema è estendibile senza modifiche:
-
-- nuovi nemici
-. nuovi item
-- nuovi repository
-
-✔ Liskov
-
-Nessuna violazione (assenza di gerarchie problematiche)
-
-✔ Interface Segregation
-
-GameRepository è minimale e pulita
+Il principio di Dependency Inversion è parzialmente applicato e può essere ulteriormente migliorato utilizzando direttamente l’interfaccia invece dell’implementazione concreta.
 
 ---
 
 🚀 11. Estendibilità futura
 
-Il sistema è progettato per supportare:
+Il sistema è progettato per supportare facilmente future estensioni, come l’introduzione di nuovi nemici, sistemi di livelli, abilità speciali, armi avanzate o modalità multiplayer.
 
-- nuovi tipi di nemici
-- sistema di livelli
-- abilità speciali
-- armi avanzate
-. multiplayer
-- porting mobile/web
-
-👉 Struttura già pronta per crescere
+Inoltre, grazie alla separazione tra interfaccia e logica di dominio, è possibile integrare in futuro versioni web o mobile senza modificare la logica principale del gioco.
 
 ---
 
-⚙️ 12. Tecnologie
-- Java 21 (LTS)
-- JavaFX
-- Gradle
-- Gson
+⚙️ 12. Tecnologie utilizzate
+
+Il progetto è sviluppato utilizzando:
+
+Java 21 (LTS)
+JavaFX per l’interfaccia grafica
+Gradle per il build system
+Gson per la gestione della persistenza
 
 ---
 
 🛠 13. Build ed esecuzione
+
+L’applicazione può essere compilata ed eseguita tramite Gradle utilizzando i seguenti comandi:
+
 ./gradlew build
 ./gradlew run
 
+---
+
 🤖 14. Uso dell’AI
 
-L’AI è stata utilizzata per:
+Durante lo sviluppo sono stati utilizzati strumenti di intelligenza artificiale come supporto per la progettazione architetturale, il debugging, il miglioramento dell’interfaccia e la revisione dei principi di progettazione.
 
-- progettazione architettura
-- debugging
-- miglioramento UI
-- revisione principi SOLID
-- scrittura documentazione
-
-👉 Utilizzo consapevole come supporto, non sostituzione
+L’AI è stata utilizzata come strumento di supporto e non come sostituto del processo di sviluppo.
 
 ---
 
 📌 15. Considerazioni progettuali
 
-Il progetto è stato sviluppato con attenzione a:
-
-separazione tra UI e logica
-modularità
-leggibilità del codice
-facilità di manutenzione
+Il progetto è stato sviluppato con particolare attenzione alla separazione tra interfaccia e logica di dominio, alla modularità, alla leggibilità del codice e alla facilità di manutenzione.
 
 ---
 
 🏁 16. Conclusione
 
-Il sistema rappresenta una base solida per un RPG, progettata per:
-
-essere estesa facilmente
-mantenere il codice pulito
-rispettare le buone pratiche di progettazione.
+Il sistema rappresenta una base solida per un gioco di ruolo, progettata per essere facilmente estesa, mantenere un codice pulito e rispettare le buone pratiche di progettazione software.
