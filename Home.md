@@ -120,6 +120,8 @@ Caratteristiche:
 
 👉 Anche se nella UI è stata semplificata la logica, questa classe rappresenta una separazione concettuale corretta
 
+---
+
 🎒 7. Sistema di inventario
 
 Classe: Item
@@ -170,6 +172,8 @@ Gson
 - formato leggibile
 - facilmente estendibile
 - indipendente dalla UI
+
+---
 
 🔄 9. Flusso di esecuzione
 
