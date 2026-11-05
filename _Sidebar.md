@@ -1,0 +1,6 @@
+1. [[Funzionalità implementate|Home]]
+   2. [[Responsabilità e classi]]
+   3. [[Dati e persistenza]]
+   4. [[Estensione del progetto]]
+   5. [[Scelte progettuali e limiti]]
+   6. [[Uso dell'AI]]
