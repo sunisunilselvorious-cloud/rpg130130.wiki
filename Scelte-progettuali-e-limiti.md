@@ -1,0 +1,37 @@
+****Scelte progettuali e limiti****
+
+_Principi SOLID: dove si vedono nel codice_
+
+| Principio | Dove |
+|---|---|
+| Single Responsibility | `GameUI` mostra; `GameSession` tiene lo stato e le regole di sessione; `CombatSystem` orchestra un turno; `DamageCalculator` calcola il danno; `Inventory` gestisce gli oggetti; `FileGameRepository` legge e scrive file. |
+| Open/Closed | Nuove azioni, regole di danno, oggetti e sistemi di salvataggio sono nuove classi che implementano un'interfaccia esistente, senza modificare le classi che le usano. |
+| Liskov | `Player` ed `Enemy` sono usati ovunque come `GameCharacter` (in `CombatAction` e `DamageCalculator`). |
+| Interface Segregation | `Equipment` e `Consumable` sono interfacce piccole e separate. |
+| Dependency Inversion | `GameSession` dipende da `GameRepository`, `CombatAction` e `Supplier`; `CombatSystem` da `CombatAction`; `BasicAttack` da `DamageCalculator`. Le classi concrete si scelgono solo in `GameConfig`. |
+
+_Test automatici_
+
+I test JUnit (cartella `src/test`) verificano:
+
+- il turno di combattimento (controffensiva del nemico, nemico morto, sconfitta del giocatore), con un calcolatore di danno fisso;
+- il calcolatore casuale, con un seme fisso;
+- bonus delle armi e effetto delle pozioni;
+- salvataggio e caricamento su file temporaneo, compreso un file in formato vecchio;
+- `GameSession` con un repository in memoria, senza file né interfaccia.
+
+I test funzionano senza JavaFX perché le dipendenze sono iniettate.
+
+_Limiti noti_
+
+- L'inventario esiste nel modello ma non è raggiungibile dall'interfaccia e non viene salvato.
+- C'è una sola azione di combattimento (attacco base) e un solo nemico per partita.
+- Dopo un caricamento il nemico riparte da zero.
+- Nessuna ricompensa o avanzamento tra battaglie.
+- Il salvataggio ha un solo slot.
+- I package `model` e `item` si conoscono a vicenda (`Player` usa `Inventory`, `Consumable` agisce su `GameCharacter`): è una dipendenza ciclica tra package, accettata per semplicità. Una separazione più netta metterebbe le interfacce degli oggetti in un package a parte.
+
+_Sviluppi possibili_
+
+Uso delle pozioni dall'interfaccia, più azioni di combattimento, sequenza di nemici con
+ricompense, salvataggio dell'inventario, interfaccia web o mobile sopra `GameSession`.
