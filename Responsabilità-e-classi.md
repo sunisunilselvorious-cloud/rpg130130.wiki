@@ -10,6 +10,8 @@ Il progetto separa
 Solo il package `ui` conosce JavaFX: tutto il resto è codice
 Java puro, quindi riutilizzabile da un'altra interfaccia (web, mobile). Le classi concrete si scelgono in un solo punto, `GameConfig`.
 
+***
+
 _Struttura dei package_
 
 | Package | Classi e interfacce | Dipende da |
@@ -21,6 +23,8 @@ _Struttura dei package_
 | `persistence` | `GameRepository`, `FileGameRepository`, `PlayerSnapshot` | `model` |
 | `ui` | `GameUI` | `game`, `combat` (solo i risultati dei turni), `model` (solo lettura), JavaFX |
 | radice | `GameConfig` | tutti: è l'unico che conosce le classi concrete |
+
+***
 
 _Diagramma delle classi_
 
@@ -72,6 +76,8 @@ classDiagram
     Item <|-- Consumable
 ```
 
+***
+
 _Flusso di un turno di combattimento_
 
 1. L'utente preme "Combatti": `GameUI` chiama `GameSession.fight()`.
@@ -86,6 +92,8 @@ _Flusso di un turno di combattimento_
 6. `GameSession` memorizza il nuovo stato. `GameUI` trasforma gli `AttackReport` in righe
    di log (`describe`), mostra l'esito e aggiorna HP, barre e pulsante (`refresh`).
 
+***
+
 _Package `model`_
 
 | Classe | Responsabilità | Metodi principali |
@@ -93,6 +101,8 @@ _Package `model`_
 | `GameCharacter` | Classe astratta con ciò che hanno in comune tutti i personaggi: nome, HP massimi e correnti, attacco base. Gli HP restano sempre tra 0 e il massimo. | `takeDamage`, `heal`, `isAlive`, `getAttack`, `getBaseAttack`, `getName`, `getHp`, `getMaxHp` |
 | `Player` | Il giocatore. Aggiunge un `Inventory`: l'attacco effettivo è l'attacco base più i bonus degli oggetti. Può usare oggetti consumabili. Ha due costruttori: uno per una partita nuova (HP pieni), uno per ripristinare un salvataggio. | `getAttack` (override), `addItem`, `use` |
 | `Enemy` | Un nemico. Per ora non aggiunge nulla a `GameCharacter`: è il punto in cui si aggiungeranno nemici con comportamenti propri. | (eredita da `GameCharacter`) |
+
+***
 
 _Package `item`_
 
@@ -108,6 +118,8 @@ _Package `item`_
 `Equipment` e `Consumable` sono separate perché una spada non ha senso con un metodo
 `use()`: ogni oggetto implementa solo ciò che gli serve.
 
+***
+
 _Package `combat`_
 
 | Tipo | Responsabilità | Metodi principali |
@@ -122,11 +134,15 @@ _Package `combat`_
 | `BattleResult` (record) | Esito di un turno: elenco di `AttackReport` e stato finale. | `reports`, `state` |
 | `BattleState` (enum) | `ONGOING`, `PLAYER_WON`, `PLAYER_LOST`. | |
 
+***
+
 _Package `game`_
 
 | Classe | Responsabilità | Metodi principali |
 |---|---|---|
 | `GameSession` | Stato della partita (giocatore, nemico, esito) e operazioni consentite. Rifiuta di combattere a battaglia finita. Non conosce JavaFX né il formato di salvataggio: riceve tutto dal costruttore (factory di giocatore e nemico, `CombatSystem`, `CombatAction`, `GameRepository`). | `newGame`, `fight`, `save`, `load`, `getPlayer`, `getEnemy`, `getState` |
+
+***
 
 _Package `persistence`_
 
@@ -136,12 +152,16 @@ _Package `persistence`_
 | `FileGameRepository` | Implementazione su file JSON con Gson. Un file mancante, vecchio o incompleto produce `Optional.empty()`. Gli errori di lettura e scrittura diventano `UncheckedIOException`. | `save`, `load` |
 | `PlayerSnapshot` (record) | Formato salvato su disco: nome, HP massimi, HP correnti, attacco base. Separa il formato del file dal modello. | `from`, `toPlayer` |
 
+***
+
 _Package `ui` e classe `GameConfig`_
 
 | Classe | Responsabilità | Metodi principali |
 |---|---|---|
 | `GameUI` | Costruisce la finestra JavaFX e inoltra i click a `GameSession`. Mostra gli esiti. Non contiene regole di gioco, né creazione di personaggi, né calcolo del danno. | `start`, `fighterBox`, `refresh`, `describe`, gestori di *Combatti*, *Salva*, *Carica*, *New Game* |
 | `GameConfig` | **Composition root**: l'unico punto in cui si scelgono le classi concrete (calcolo del danno, nemico, repository) e si assembla `GameSession`. | `createSession` |
+
+***
 
 _Test associati_
 
