@@ -1,6 +1,6 @@
 ****Uso dell'AI****
 
-Dichiaro l'uso di strumenti di AI nella realizzazione del progetto.
+Dichiarazione dell'uso di strumenti di AI nella realizzazione del progetto.
 
 ***
 
@@ -27,6 +27,9 @@ supporto alla progettazione dell'architettura, suggerimenti sui principi SOLID e
 - aiuto nel risolvere errori incontrati (posizione dei package, formato del vecchio`save.json`, comandi Git);
 - bozza della documentazione (README e Wiki), che ho rivisto.
 
+***
+
+
 _Cose fatte senza IA_
 
 - creazione dei file e dei package nel progetto, copiando e adattando il codice proposto;
@@ -34,6 +37,9 @@ _Cose fatte senza IA_
 - individuazione e correzione dei problemi che emergevano (per esempio il salvataggio vecchio che faceva partire l'eroe con 0 HP);
 - esecuzione dei commit su Git, uno per ogni passo del refactoring, e il push su GitHub;
 - verifica della compilazione del progetto ed esecuzione con `./gradlew build` e `./gradlew run`.
+
+***
+
 
 _Limiti_
 
