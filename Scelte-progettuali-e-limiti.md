@@ -10,6 +10,9 @@ _Principi SOLID: dove si vedono nel codice_
 | Interface Segregation | `Equipment` e `Consumable` sono interfacce piccole e separate. |
 | Dependency Inversion | `GameSession` dipende da `GameRepository`, `CombatAction` e `Supplier`; `CombatSystem` da `CombatAction`; `BasicAttack` da `DamageCalculator`. Le classi concrete si scelgono solo in `GameConfig`. |
 
+***
+
+
 _Test automatici_
 
 I test JUnit (cartella `src/test`) verificano:
@@ -22,6 +25,9 @@ I test JUnit (cartella `src/test`) verificano:
 
 I test funzionano senza JavaFX perché le dipendenze sono iniettate.
 
+***
+
+
 _Limiti noti_
 
 - L'inventario esiste nel modello ma non è raggiungibile dall'interfaccia e non viene salvato.
@@ -30,6 +36,9 @@ _Limiti noti_
 - Nessuna ricompensa o avanzamento tra battaglie.
 - Il salvataggio ha un solo slot.
 - I package `model` e `item` si conoscono a vicenda (`Player` usa `Inventory`, `Consumable` agisce su `GameCharacter`): è una dipendenza ciclica tra package, accettata per semplicità. Una separazione più netta metterebbe le interfacce degli oggetti in un package a parte.
+
+***
+
 
 _Sviluppi possibili_
 
