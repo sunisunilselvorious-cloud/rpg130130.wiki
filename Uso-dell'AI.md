@@ -1,11 +1,17 @@
-****Uso dell'AI****
+#****Uso dell'AI****
 
 Dichiaro l'uso di strumenti di AI nella realizzazione del progetto.
+
+***
+
 
 _Strumenti_
 
 - ChatGPT: prima versione del progetto.
 - Claude (Anthropic): riscrittura del progetto.
+
+***
+
 
 _Scopo dell'uso_
 
@@ -21,17 +27,16 @@ supporto alla progettazione dell'architettura, suggerimenti sui principi SOLID e
 - aiuto nel risolvere errori incontrati (posizione dei package, formato del vecchio`save.json`, comandi Git);
 - bozza della documentazione (README e Wiki), che ho rivisto.
 
-_Cosa ho fatto io_
+_Cose fatte senza IA_
 
-- ho creato i file e i package nel progetto, copiando e adattando il codice proposto;
-- ho compilato, eseguito e provato il gioco e i test dopo ogni passo;
-- ho individuato e corretto i problemi che emergevano (per esempio il salvataggio
-  vecchio che faceva partire l'eroe con 0 HP);
-- ho eseguito i commit su Git, uno per ogni passo del refactoring, e il push su GitHub;
-- ho verificato che il progetto compili ed esegua con `./gradlew build` e `./gradlew run`.
+- creazione dei file e dei package nel progetto, copiando e adattando il codice proposto;
+- compilazione, esecuzione e collaudo del gioco e dei test dopo ogni passo;
+- individuazione e correzione dei problemi che emergevano (per esempio il salvataggio vecchio che faceva partire l'eroe con 0 HP);
+- esecuzione dei commit su Git, uno per ogni passo del refactoring, e il push su GitHub;
+- verifica della compilazione del progetto ed esecuzione con `./gradlew build` e `./gradlew run`.
 
 _Limiti_
 
-Il codice generato dall'AI è stato letto, provato e committato da me, ma non l'ho scritto
+Il codice generato dall'AI è stato letto, provato e committato, ma non scritto
 integralmente da zero. Le scelte progettuali proposte sono spiegate nella pagina
 "Scelte progettuali e limiti".
