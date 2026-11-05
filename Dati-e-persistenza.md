@@ -18,6 +18,8 @@ Esempio di `save.json`:
 Il file si chiama `save.json` e viene creato nella cartella da cui si avvia
 l'applicazione. È escluso dal controllo di versione (`.gitignore`).
 
+***
+
 _Come funziona_
 
 1. `GameSession.save()` passa il giocatore a `GameRepository.save()`.
@@ -27,6 +29,9 @@ _Come funziona_
    risultato è `Optional.empty()` e l'interfaccia mostra "Nessun salvataggio trovato".
 5. Dopo un caricamento il nemico riparte da zero.
 
+***
+
+
 _Perché uno snapshot_
 
 - Il formato su disco è indipendente dal modello: cambiare `Player` non rompe i
@@ -35,6 +40,8 @@ _Perché uno snapshot_
   con l'inventario non funzionerebbe senza adattatori.
 - Gli errori di lettura e scrittura diventano `UncheckedIOException`: il repository non
   stampa niente e non decide come mostrare l'errore, lo decide l'interfaccia.
+
+***
 
 _Cambiare sistema di persistenza_
 
