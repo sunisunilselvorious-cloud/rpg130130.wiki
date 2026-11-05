@@ -3,6 +3,8 @@
 Gioco di ruolo a turni sviluppato per il corso di Metodologie di Programmazione.
 Package principale: `it.unicam.cs.mpgc.rpg130130`.
 
+***
+
 _Pagine della Wiki_
 
 1. Funzionalità implementate (questa pagina)
@@ -11,6 +13,8 @@ _Pagine della Wiki_
 4. Estensione del progetto
 5. Scelte progettuali e limiti
 6. Uso dell'AI
+
+***
 
 _Funzionalità implementate_
 
@@ -38,6 +42,8 @@ _Funzionalità implementate_
 - Oggetti e inventario a livello di modello: armi che aumentano l'attacco e pozioni
   che curano. Non sono ancora raggiungibili dall'interfaccia (vedere "Scelte progettuali e
   limiti").
+
+***
 
 _Come si esegue_
 
