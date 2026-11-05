@@ -1,4 +1,4 @@
-#****Uso dell'AI****
+****Uso dell'AI****
 
 Dichiaro l'uso di strumenti di AI nella realizzazione del progetto.
 
