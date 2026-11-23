@@ -30,19 +30,18 @@ supporto alla progettazione dell'architettura, suggerimenti sui principi SOLID e
 ***
 
 
-_Cose fatte senza IA_
+_Contributo personale_
 
-- creazione dei file e dei package nel progetto, copiando e adattando il codice proposto;
-- compilazione, esecuzione e collaudo del gioco e dei test dopo ogni passo;
-- individuazione e correzione dei problemi che emergevano (per esempio il salvataggio vecchio che faceva partire l'eroe con 0 HP);
-- esecuzione dei commit su Git, uno per ogni passo del refactoring, e il push su GitHub;
-- verifica della compilazione del progetto ed esecuzione con `./gradlew build` e `./gradlew run`.
-
-***
-
+- ho creato i file e i package nel progetto, copiando e adattando il codice proposto;
+- ho compilato, eseguito e provato il gioco e i test dopo ogni passo;
+- ho riscontrato i problemi che emergevano provando il gioco (per esempio l'eroe che
+  partiva con 0 HP dopo il caricamento di un vecchio salvataggio); la diagnosi e la
+  correzione le ho fatte con l'aiuto di Claude;
+- ho eseguito i commit su Git, uno per ogni passo del refactoring, e il push su GitHub;
+- ho verificato che il progetto compili ed esegua con `./gradlew build` e `./gradlew 
 
 _Limiti_
 
-Il codice generato dall'AI è stato letto, provato e committato, ma non scritto
-integralmente da zero. Le scelte progettuali proposte sono spiegate nella pagina
-"Scelte progettuali e limiti".
+La maggior parte del codice della versione attuale è stata scritta da Claude su mie
+richieste; io l'ho letta, inserita nel progetto, adattata, provata e committata. Le
+scelte progettuali proposte sono spiegate nella pagina "Scelte progettuali e limiti".
