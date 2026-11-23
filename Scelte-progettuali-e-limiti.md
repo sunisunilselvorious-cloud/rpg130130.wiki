@@ -5,8 +5,8 @@ _Principi SOLID: dove si vedono nel codice_
 | Principio | Dove |
 |---|---|
 | Single Responsibility | `GameUI` mostra; `GameSession` tiene lo stato e le regole di sessione; `CombatSystem` orchestra un turno; `DamageCalculator` calcola il danno; `Inventory` gestisce gli oggetti; `FileGameRepository` legge e scrive file. |
-| Open/Closed |Nuove regole di danno, oggetti e sistemi di salvataggio sono nuove classi che implementano un'interfaccia esistente, senza modificare le classi che le usano. Per le azioni di combattimento `CombatSystem.playTurn` accetta già qualsiasi `CombatAction`; offrire più azioni al giocatore richiede però di aggiungere un parametro a `GameSession.fight` (vedi "Estendere il progetto"). |
-| Liskov | `Player` ed `Enemy` sono usati ovunque come `GameCharacter` (in `CombatAction` e `DamageCalculator`). |
+| Open/Closed |Nuove regole di danno, oggetti e sistemi di salvataggio sono nuove classi che implementano un'interfaccia esistente, senza modificare le classi che le usano. Per le azioni di combattimento `CombatSystem.playTurn` accetta già qualsiasi `CombatAction`; offrire più azioni al giocatore richiede però di aggiungere un parametro a `GameSession.fight` (vedi "Estensione del progetto"). |
+| Liskov | `Player` ed `Enemy` sono usati come `GameCharacter` dove serve solo un personaggio generico (`CombatAction`, `DamageCalculator`, `Consumable`). |
 | Interface Segregation | `Equipment` e `Consumable` sono interfacce piccole e separate. |
 | Dependency Inversion | `GameSession` dipende da `GameRepository`, `CombatAction` e `Supplier`; `CombatSystem` da `CombatAction`; `BasicAttack` da `DamageCalculator`. Le classi concrete si scelgono solo in `GameConfig`. |
 
@@ -17,12 +17,12 @@ _Test automatici_
 
 I test JUnit (cartella `src/test`) verificano:
 
-- il turno di combattimento (controffensiva del nemico, nemico morto, sconfitta del giocatore), con un calcolatore di danno fisso;
+- il turno di combattimento (contrattacco del nemico, nemico morto, sconfitta del giocatore), con un calcolatore di danno fisso;
 - il calcolatore casuale, con un seme fisso;
 - bonus delle armi e effetto delle pozioni;
 - salvataggio e caricamento su file temporaneo, compreso un file in formato vecchio;
-- `GameSession` con un repository in memoria, senza file né interfaccia.
-
+- `GameSession` con un repository in memoria, senza file né interfaccia;
+- l'inventario iniziale dell'eroe (una spada e due pozioni) e il suo uso nella sessione di gioco.
 I test funzionano senza JavaFX perché le dipendenze sono iniettate.
 
 ***
