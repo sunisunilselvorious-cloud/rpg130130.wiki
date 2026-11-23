@@ -25,6 +25,7 @@ _Funzionalità implementate_
   (per l'eroe è l'attacco base più i bonus degli oggetti) e vi aggiunge una variazione
   casuale intera tra -5 e +5. Con il 15% di probabilità l'attacco è un **colpo critico**
   e il danno calcolato viene raddoppiato. Il danno minimo è 1.
+- Inventario iniziale: l'eroe parte con una spada (+3 attacco) e due pozioni. Le pozioni non sono ancora utilizzabili dall'interfaccia e l'inventario non viene ancora salvato.
 
   Esempio con l'eroe (attacco 10):
 
