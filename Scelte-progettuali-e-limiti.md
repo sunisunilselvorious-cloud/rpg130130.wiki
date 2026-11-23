@@ -30,7 +30,7 @@ I test funzionano senza JavaFX perché le dipendenze sono iniettate.
 
 _Limiti noti_
 
-- L'inventario esiste nel modello ma non è raggiungibile dall'interfaccia e non viene salvato.
+- Le pozioni non sono utilizzabili dall'interfaccia e l'inventario non viene salvato: dopo un caricamento l'eroe perde la spada e le pozioni iniziali.
 - C'è una sola azione di combattimento (attacco base) e un solo nemico per partita.
 - Dopo un caricamento il nemico riparte da zero.
 - Nessuna ricompensa o avanzamento tra battaglie.
