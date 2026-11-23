@@ -40,6 +40,8 @@ _Contributo personale_
 - ho eseguito i commit su Git, uno per ogni passo del refactoring, e il push su GitHub;
 - ho verificato che il progetto compili ed esegua con `./gradlew build` e `./gradlew 
 
+***
+
 _Limiti_
 
 La maggior parte del codice della versione attuale è stata scritta da Claude su mie
